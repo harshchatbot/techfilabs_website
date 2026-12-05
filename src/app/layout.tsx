@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import Navigation from "@/components/layout/Navigation";
-import Footer from "@/components/layout/Footer";
-import WhatsAppChatButton from "@/components/WhatsAppChatButton";
 import Schema from "@/components/Schema";
 import { ORGANIZATION_CONFIG } from "@/config/organization";
 import "./globals.css";
@@ -162,12 +159,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
-        <Navigation />
-        <main id="main-content" className="min-w-0 flex-grow" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppChatButton />
+        {children}
         <Schema id="organization-schema" data={globalSchema} />
         {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
       </body>

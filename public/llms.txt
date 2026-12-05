@@ -1,6 +1,6 @@
 # TechFi Labs
 
-> TechFi Labs builds AI agents, workflow automations, Salesforce workflows, and custom tools that reduce manual work for business teams.
+> TechFi Labs builds custom AI agents in Python and n8n (usually live in 2 to 4 weeks with one engineer), delivers Salesforce for healthcare, life sciences and lending teams, and builds web and mobile apps, including its own products.
 
 Canonical website: https://www.techfilabs.com
 Contact: https://www.techfilabs.com/contact
@@ -9,6 +9,8 @@ Contact: https://www.techfilabs.com/contact
 
 - Name: TechFi Labs
 - Location: Jaipur, Rajasthan, India
+- Founder: Veer Singh
+- Parent: a unit of The Technology Fiction (https://thetechnologyfiction.com/)
 - Services: AI automation, workflow automation, Salesforce delivery, data migration, mobile applications, and web applications
 - Email: contact.team@techfilabs.com
 - Phone: +91 79761 11087
@@ -28,7 +30,10 @@ Contact: https://www.techfilabs.com/contact
 - [Products](https://www.techfilabs.com/products): TechFi Labs products and software accelerators.
 - [FieldLens for Salesforce](https://www.techfilabs.com/products/fieldlens-for-salesforce): Chrome extension for Salesforce field impact and dependency analysis.
 - [Sentinel Society Management](https://www.techfilabs.com/products/sentinel-society-management): Android application for gated-community entry, communication, and daily operations.
-- [RangManch AI](https://www.techfilabs.com/products/rangmanch-ai): Beta AI creator platform for videos, visuals, and digital content workflows.
+- [RangManch AI](https://www.techfilabs.com/products/rangmanch-ai): Beta browser-based creative studio for AI-assisted reel editing and mixing vocals with instrumentals. Live at https://www.rangmanchai.com/
+- [Desi POS](https://www.techfilabs.com/products/desi-pos): Counter billing for Indian thadis and cafés.
+- [OrgReady](https://www.techfilabs.com/products/orgready): Salesforce practice platform for developers. Live at https://www.orgready.in/
+- BookVerse: Marketplace to buy and sell used educational books across India, with no commission.
 - [OpsFlow Control Center](https://www.techfilabs.com/products/opsflow-control-center): Planned web console for distributed operations, service SLAs, and incident visibility.
 - [SalesPilot AI](https://www.techfilabs.com/products/salespilot-ai): AI sales workflow product currently in development.
 
@@ -38,8 +43,23 @@ These pages describe representative delivery experience. Client names and confid
 
 - [Case Studies](https://www.techfilabs.com/case-studies): Representative Salesforce delivery experience across regulated and field-operation environments.
 - [Clinical Trial Contact Center Solution](https://www.techfilabs.com/case-studies/ctccs-clinical-trial-contact-center-solution)
-- [REMS Compliance Platform and Experience Cloud Portal](https://www.techfilabs.com/case-studies/rems-compliance-platform-experience-cloud-portal)
 - [Field Operations Platform with Mobile and Maps](https://www.techfilabs.com/case-studies/field-operations-platform-mobile-maps)
+
+## AI agent use cases we build
+
+- Company knowledge assistant (RAG over policies, SOPs and drives, answers with sources)
+- Customer support agent (chat, email or WhatsApp; checks orders, raises returns, hands off to a person)
+- Loan application assistant for lenders (guides applicants, reads documents, flags what is missing)
+- Clinical trial query agent (routine visit questions from approved content; escalates possible safety events)
+- WhatsApp lead qualifier that books visits or calls and logs leads to a CRM or Google Sheet
+- Invoice and document processing into an ERP
+
+## Guides
+
+- [Insights](https://www.techfilabs.com/blog)
+- [A RAG knowledge assistant for your company](https://www.techfilabs.com/blog/rag-knowledge-assistant-for-your-company)
+- [Building a digital loan journey on Salesforce](https://www.techfilabs.com/blog/digital-loan-journey-salesforce)
+- [How to clean up unused Salesforce fields](https://www.techfilabs.com/blog/clean-up-unused-salesforce-fields)
 
 ## Other important pages
 

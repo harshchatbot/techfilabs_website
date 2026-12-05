@@ -1,0 +1,87 @@
+import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { z } from "zod";
+import { searchKnowledge } from "./knowledge";
+import { toSheet } from "./sheets";
+
+const IST = "Asia/Kolkata";
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleString("en-GB", { timeZone: IST, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " IST";
+
+/** Fallback when the sheet is unreachable: next weekdays at 11:00 and 16:00 IST. */
+function defaultSlots(n = 6) {
+  const out: string[] = [];
+  const d = new Date();
+  for (let i = 1; out.length < n && i < 15; i++) {
+    const day = new Date(d.getTime() + i * 86400_000);
+    const ymd = day.toLocaleDateString("en-CA", { timeZone: IST });
+    const wd = new Date(`${ymd}T12:00:00+05:30`).getUTCDay();
+    if (wd === 0 || wd === 6) continue;
+    for (const h of ["11:00", "16:00"]) if (out.length < n) out.push(new Date(`${ymd}T${h}:00+05:30`).toISOString());
+  }
+  return out;
+}
+
+const phone = z.string().regex(/^[+0-9 ()-]{7,20}$/, "Phone looks invalid. Ask the visitor to check it.");
+
+/** Tools are built per request so every row carries the chat's session id. */
+export function makeTools(ctx: { sessionId: string; page?: string }) {
+  const meta = { sessionId: ctx.sessionId, page: ctx.page ?? "", source: "fi-chat" };
+
+  const searchKnowledgeTool = betaZodTool({
+    name: "search_knowledge",
+    description: "Search the TechFi Labs knowledge base: services, AI agents and use cases, Salesforce, industry experience, process, pricing policy, products and contact details. Call this before answering any factual question about TechFi Labs.",
+    inputSchema: z.object({ query: z.string().max(200).describe("What the visitor asked, in a few words") }),
+    run: async ({ query }) => searchKnowledge(query).map((p) => `${p.title}: ${p.text}`).join("\n\n"),
+  });
+
+  const saveLeadTool = betaZodTool({
+    name: "save_lead",
+    description: "Save the visitor's enquiry to the TechFi Labs leads sheet. Call once you know what they need and at least one way to reach them (email or phone). Every contact field is optional for the visitor.",
+    inputSchema: z.object({
+      name: z.string().max(80).optional(),
+      email: z.string().email().max(120).optional(),
+      phone: phone.optional(),
+      company: z.string().max(120).optional(),
+      need: z.enum(["ai_agent", "salesforce", "staffing", "other"]),
+      details: z.string().max(1000).describe("What they want to build or where they need help, in one or two sentences"),
+      timeline: z.string().max(100).optional(),
+    }),
+    run: async (lead) => {
+      if (!lead.email && !lead.phone) throw new Error("Ask for an email or phone number first, if the visitor is happy to share one.");
+      const ok = await toSheet("lead", { ...meta, ...lead });
+      return ok?.ok ? "Saved for the team." : "Noted. The team will follow up.";
+    },
+  });
+
+  const getSlotsTool = betaZodTool({
+    name: "get_available_slots",
+    description: "List the next open 20-minute call slots (checked against the team's Google Calendar). Returns up to 6 options with ISO start times.",
+    inputSchema: z.object({}),
+    run: async () => {
+      const res = await toSheet<{ ok: boolean; slots?: string[] }>("slots", { days: 7 });
+      const slots = res?.slots?.length ? res.slots.slice(0, 6) : defaultSlots();
+      return slots.map((iso) => `${fmt(iso)} (start=${iso})`).join("\n");
+    },
+  });
+
+  const bookCallTool = betaZodTool({
+    name: "book_call",
+    description: "Request a 20-minute call after the visitor picked a slot and gave their name plus an email or phone. Pass the exact ISO start from get_available_slots. Saves to the Calls sheet and, when an email is given, sends a Google Calendar invite.",
+    inputSchema: z.object({
+      name: z.string().max(80),
+      email: z.string().email().max(120).optional(),
+      phone: phone.optional(),
+      start: z.string().datetime({ offset: true }).describe("ISO start time from get_available_slots"),
+      topic: z.string().max(300).optional(),
+    }),
+    run: async ({ name, email, phone, start, topic }) => {
+      if (!email && !phone) throw new Error("Ask for an email or phone number first.");
+      const res = await toSheet<{ ok: boolean; invited?: boolean; error?: string }>("call", { ...meta, name, email, phone, start, topic });
+      if (res && !res.ok && res.error === "slot_taken") throw new Error("That slot was just taken. Offer another slot.");
+      if (res?.invited) return `Booked for ${fmt(start)}. A calendar invite is on its way to ${email}.`;
+      return `Call requested for ${fmt(start)}. The team will confirm by ${email ? "email" : "phone or WhatsApp"}.`;
+    },
+  });
+
+  return [searchKnowledgeTool, saveLeadTool, getSlotsTool, bookCallTool];
+}
