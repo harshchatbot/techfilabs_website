@@ -5,6 +5,7 @@ import {
   CASE_STUDIES_DATA,
 } from "@/constants/data";
 import { ORGANIZATION_CONFIG } from "@/config/organization";
+import { posts } from "@/components/home/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = ORGANIZATION_CONFIG.url;
@@ -72,8 +73,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const blogPages: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/blog`, changeFrequency: "weekly", priority: 0.8 },
+    ...posts.map((p) => ({
+      url: `${baseUrl}/blog/${p.s}`,
+      lastModified: new Date(p.d),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
   return [
     ...staticPages,
+    ...blogPages,
     ...servicePages,
     ...productPages,
     ...caseStudyPages,
