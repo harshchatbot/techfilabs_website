@@ -54,7 +54,9 @@ export async function POST(req: Request) {
     if (!provider) {
       return Response.json({ reply: "Our chat agent is offline right now. Please use the contact form and a person will reply." });
     }
-    let reply = await runAgent(provider, SYSTEM, makeTools({ sessionId: body.sessionId, page: body.page }), messages);
+    const today = new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    const system = `${SYSTEM}\n- Right now it is ${today} IST. Say "today" or "tomorrow" only when a slot's date really is today or tomorrow; otherwise name the weekday and date.`;
+    let reply = await runAgent(provider, system, makeTools({ sessionId: body.sessionId, page: body.page }), messages);
     if (!reply) reply = "Could you tell me a little more?";
 
     // Every chat is logged (one row per session, updated each turn) so the team can see what visitors ask.
