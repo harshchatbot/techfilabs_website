@@ -70,7 +70,7 @@ export function makeTools(ctx: { sessionId: string; page?: string }): ToolDef[] 
 
   const bookCallTool = tool({
     name: "book_call",
-    description: "Request a 20-minute call after the visitor picked a slot and gave their name plus an email or phone. Pass the exact ISO start from get_available_slots. Saves to the Calls sheet and, when an email is given, sends a Google Calendar invite.",
+    description: "Request a 20-minute call after the visitor explicitly picked one of the listed slots and gave their name plus an email or phone. Pass the exact ISO start from get_available_slots. Saves to the Calls sheet and, when an email is given, sends a Google Calendar invite.",
     inputSchema: z.object({
       name: z.string().max(80),
       email: z.string().email().max(120).optional(),

@@ -89,7 +89,8 @@ function freeSlots(days) {
   const cal = CalendarApp.getDefaultCalendar();
   const out = [];
   const d = new Date();
-  for (let i = 1; i <= days + 4 && out.length < 8; i++) {
+  const earliest = new Date(d.getTime() + 60 * 60000); // same-day slots allowed, at least 1 hour ahead
+  for (let i = 0; i <= days + 4 && out.length < 8; i++) {
     const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
     const wd = day.getDay();
     if (wd === 0 || wd === 6) continue;
@@ -97,6 +98,7 @@ function freeSlots(days) {
     for (const h of SLOT_HOURS) {
       const s = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, 0);
       const e = new Date(s.getTime() + SLOT_MIN * 60000);
+      if (s < earliest) continue;
       const busy = events.some(ev => ev.getStartTime() < e && ev.getEndTime() > s);
       if (!busy) out.push(s.toISOString());
       if (out.length >= 8) break;
