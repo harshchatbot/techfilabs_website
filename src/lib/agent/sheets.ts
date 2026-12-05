@@ -6,7 +6,10 @@ type SheetAction = "lead" | "call" | "conversation" | "slots";
 
 export async function toSheet<T = { ok: boolean }>(action: SheetAction, data: Record<string, unknown>): Promise<T | null> {
   const url = process.env.SHEETS_WEBHOOK_URL;
-  if (!url) return null;
+  if (!url) {
+    console.error("sheet webhook skipped", action, "SHEETS_WEBHOOK_URL is not set");
+    return null;
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
@@ -18,8 +21,14 @@ export async function toSheet<T = { ok: boolean }>(action: SheetAction, data: Re
       redirect: "follow",
       signal: ctrl.signal,
     });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
+    if (!res.ok) {
+      console.error("sheet webhook failed", action, res.status);
+      return null;
+    }
+    const out = (await res.json().catch(() => null)) as (T & { ok?: boolean; error?: string }) | null;
+    if (!out) console.error("sheet webhook failed", action, "response was not JSON (check the Apps Script deployment URL and access: Anyone)");
+    else if (out.ok === false) console.error("sheet webhook failed", action, out.error);
+    return out;
   } catch (err) {
     console.error("sheet webhook failed", action, err);
     return null;

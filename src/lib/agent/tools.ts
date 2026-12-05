@@ -52,7 +52,8 @@ export function makeTools(ctx: { sessionId: string; page?: string }): ToolDef[] 
     run: async (lead) => {
       if (!lead.email && !lead.phone) throw new Error("Ask for an email or phone number first, if the visitor is happy to share one.");
       const ok = await toSheet("lead", { ...meta, ...lead });
-      return ok?.ok ? "Saved for the team." : "Noted. The team will follow up.";
+      if (!ok?.ok) throw new Error("The lead was NOT saved (the sheet did not confirm). Do not tell the visitor it was saved. Ask them to also send their details through the contact form or WhatsApp so nothing is lost.");
+      return "Saved for the team.";
     },
   });
 
@@ -81,8 +82,9 @@ export function makeTools(ctx: { sessionId: string; page?: string }): ToolDef[] 
       if (!email && !phone) throw new Error("Ask for an email or phone number first.");
       const res = await toSheet<{ ok: boolean; invited?: boolean; error?: string }>("call", { ...meta, name, email, phone, start, topic });
       if (res && !res.ok && res.error === "slot_taken") throw new Error("That slot was just taken. Offer another slot.");
-      if (res?.invited) return `Booked for ${fmt(start)}. A calendar invite is on its way to ${email}.`;
-      return `Call requested for ${fmt(start)}. The team will confirm by ${email ? "email" : "phone or WhatsApp"}.`;
+      if (!res?.ok) throw new Error("The call was NOT booked (the calendar did not confirm). Do not say it is booked. Tell the visitor the team will contact them to fix a time, and suggest the contact form or WhatsApp.");
+      if (res.invited) return `Booked for ${fmt(start)}. A calendar invite is on its way to ${email}.`;
+      return `Booked for ${fmt(start)}. The team will confirm by phone or WhatsApp.`;
     },
   });
 
