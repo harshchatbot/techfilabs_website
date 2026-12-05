@@ -43,19 +43,21 @@ The Leads, Calls and Conversations tabs are created on the first write. Anything
 
 ### 2. Website
 
-1. Install: `npm i @anthropic-ai/sdk zod`
+1. Install: `npm i @anthropic-ai/sdk openai zod`
 2. Already in this repo: `src/app/api/agent`, `src/app/api/lead`, `src/lib/agent`, `google-apps-script/`.
 3. Add environment variables (Vercel > Project > Settings > Environment Variables):
 
 | Variable | Required | What it is |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | Yes | Claude Console > API keys. Set a monthly spend limit there too. |
+| `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` | One of them | The AI that powers Fi. Claude: Claude Console > API keys. OpenAI: platform.openai.com > API keys. Set a monthly spend limit with the provider. Without either, Fi points visitors to the contact form. |
+| `AGENT_PROVIDER` | No | `anthropic` or `openai`. Only needed when both keys are set; Claude is used by default then. |
 | `SHEETS_WEBHOOK_URL` | Yes | The Apps Script `/exec` URL. |
 | `SHEETS_WEBHOOK_SECRET` | Yes | The same value as `SECRET` in Apps Script. |
 | `ALLOWED_ORIGINS` | Yes | `https://www.techfilabs.com,https://techfilabs.com` |
 | `SESSION_SECRET` | With Turnstile | Any long random string. |
 | `TURNSTILE_SECRET` | Recommended | Cloudflare Turnstile (free) secret key. Turns on the human check. |
-| `AGENT_MODEL` | No | Defaults to `claude-opus-5-5`. You can set a smaller Claude model to cut cost. |
+| `AGENT_MODEL` | No | Claude model. Defaults to `claude-opus-5-5`. |
+| `OPENAI_MODEL` | No | OpenAI model. Defaults to `gpt-5.4-mini`. Use any model your OpenAI account has that supports function calling. |
 | `RATE_LIMIT_PER_IP`, `RATE_LIMIT_WINDOW_MIN`, `MAX_MESSAGES_PER_SESSION`, `MAX_REQUESTS_PER_DAY` | No | Defaults: 20 per IP per 10 minutes, 30 per chat, 2,000 a day. |
 
 4. In the chat widget, replace the preview's in-page call with:

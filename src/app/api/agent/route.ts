@@ -1,13 +1,11 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { makeTools } from "@/lib/agent/tools";
 import { toSheet } from "@/lib/agent/sheets";
+import { isRateLimit, pickProvider, runAgent } from "@/lib/agent/llm";
 import { Blocked, checkHoneypot, checkHuman, checkOrigin, checkSize, clientIp, rateLimit } from "@/lib/agent/guard";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
-
-const client = new Anthropic(); // reads ANTHROPIC_API_KEY
 
 const SYSTEM = `You are Fi, the AI agent on the TechFi Labs website. TechFi Labs builds custom AI agents (Python, n8n, RAG, voice and WhatsApp agents, usually live in 2 to 4 weeks with one engineer) and delivers Salesforce projects and staffing.
 Goals, in order: answer the visitor's question; learn what they want to build or where they need help; collect their name and an email or phone number; offer a 20-minute call and request it.
@@ -50,26 +48,11 @@ export async function POST(req: Request) {
       return Response.json({ error: "Send the conversation ending with the visitor's message." }, { status: 400 });
     }
 
-    const final = await client.beta.messages.toolRunner({
-      model: process.env.AGENT_MODEL ?? "claude-opus-5-5",
-      max_tokens: 1500,
-      max_iterations: 6,
-      system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
-      output_config: { effort: "low" },
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      tools: makeTools({ sessionId: body.sessionId, page: body.page }),
-      messages,
-    });
-
-    let reply =
-      final.stop_reason === "refusal"
-        ? "I can't help with that one. A person from our team can: use the contact form or WhatsApp us."
-        : final.content
-            .filter((b): b is Anthropic.Beta.Messages.BetaTextBlock => b.type === "text")
-            .map((b) => b.text)
-            .join("\n")
-            .trim();
+    const provider = pickProvider();
+    if (!provider) {
+      return Response.json({ reply: "Our chat agent is offline right now. Please use the contact form and a person will reply." });
+    }
+    let reply = await runAgent(provider, SYSTEM, makeTools({ sessionId: body.sessionId, page: body.page }), messages);
     if (!reply) reply = "Could you tell me a little more?";
 
     // Every chat is logged (one row per session, updated each turn) so the team can see what visitors ask.
@@ -84,11 +67,10 @@ export async function POST(req: Request) {
     return Response.json({ reply, ...(newPass ? { pass: newPass } : {}) });
   } catch (err) {
     if (err instanceof Blocked) return Response.json({ reply: err.reply }, { status: err.status });
-    if (err instanceof Anthropic.RateLimitError) {
+    if (isRateLimit(err)) {
       return Response.json({ reply: "I'm getting a lot of questions right now. Please try again in a minute." }, { status: 429 });
     }
-    if (err instanceof Anthropic.APIError) console.error("agent api error", err.status, err.message);
-    else console.error("agent error", err);
+    console.error("agent error", err instanceof Error ? err.message : err);
     return Response.json({ reply: "Something went wrong on my side. Please use the contact form and a person will reply." }, { status: 500 });
   }
 }

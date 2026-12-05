@@ -1,4 +1,3 @@
-import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
 import { searchKnowledge } from "./knowledge";
 import { toSheet } from "./sheets";
@@ -23,18 +22,22 @@ function defaultSlots(n = 6) {
 
 const phone = z.string().regex(/^[+0-9 ()-]{7,20}$/, "Phone looks invalid. Ask the visitor to check it.");
 
+/** Provider-neutral tool: the route wraps it for Claude or OpenAI. */
+export type ToolDef = { name: string; description: string; inputSchema: z.ZodObject; run: (input: any) => Promise<string> };
+const tool = <S extends z.ZodObject>(t: { name: string; description: string; inputSchema: S; run: (input: z.infer<S>) => Promise<string> }): ToolDef => t;
+
 /** Tools are built per request so every row carries the chat's session id. */
-export function makeTools(ctx: { sessionId: string; page?: string }) {
+export function makeTools(ctx: { sessionId: string; page?: string }): ToolDef[] {
   const meta = { sessionId: ctx.sessionId, page: ctx.page ?? "", source: "fi-chat" };
 
-  const searchKnowledgeTool = betaZodTool({
+  const searchKnowledgeTool = tool({
     name: "search_knowledge",
     description: "Search the TechFi Labs knowledge base: services, AI agents and use cases, Salesforce, industry experience, process, pricing policy, products and contact details. Call this before answering any factual question about TechFi Labs.",
     inputSchema: z.object({ query: z.string().max(200).describe("What the visitor asked, in a few words") }),
     run: async ({ query }) => searchKnowledge(query).map((p) => `${p.title}: ${p.text}`).join("\n\n"),
   });
 
-  const saveLeadTool = betaZodTool({
+  const saveLeadTool = tool({
     name: "save_lead",
     description: "Save the visitor's enquiry to the TechFi Labs leads sheet. Call once you know what they need and at least one way to reach them (email or phone). Every contact field is optional for the visitor.",
     inputSchema: z.object({
@@ -53,7 +56,7 @@ export function makeTools(ctx: { sessionId: string; page?: string }) {
     },
   });
 
-  const getSlotsTool = betaZodTool({
+  const getSlotsTool = tool({
     name: "get_available_slots",
     description: "List the next open 20-minute call slots (checked against the team's Google Calendar). Returns up to 6 options with ISO start times.",
     inputSchema: z.object({}),
@@ -64,7 +67,7 @@ export function makeTools(ctx: { sessionId: string; page?: string }) {
     },
   });
 
-  const bookCallTool = betaZodTool({
+  const bookCallTool = tool({
     name: "book_call",
     description: "Request a 20-minute call after the visitor picked a slot and gave their name plus an email or phone. Pass the exact ISO start from get_available_slots. Saves to the Calls sheet and, when an email is given, sends a Google Calendar invite.",
     inputSchema: z.object({
