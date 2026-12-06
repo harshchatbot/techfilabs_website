@@ -6,6 +6,9 @@
  *   Calls          one row per call request, plus a Google Calendar invite when an email is given
  *   Conversations  one row per chat session, updated on every turn (what visitors asked)
  *
+ * The same script also serves Fi on thetechnologyfiction.com: requests with
+ * site: "ttf" go to TTF Leads, TTF Calls and TTF Conversations (created on first use).
+ *
  * Setup (5 minutes):
  *   1. Create a Google Sheet, then Extensions > Apps Script. Paste this file and appsscript.json.
  *   2. Project Settings > Script properties: add
@@ -20,6 +23,16 @@ const TABS = {
   Calls: ['Received (IST)', 'Session', 'Slot (IST)', 'Name', 'Email', 'Phone', 'Topic', 'Calendar invite', 'Status'],
   Conversations: ['Started (IST)', 'Session', 'Last message (IST)', 'Turns', 'Visitor questions', 'Transcript', 'Page'],
 };
+// Same columns for The Technology Fiction tabs.
+TABS['TTF Leads'] = TABS.Leads;
+TABS['TTF Calls'] = TABS.Calls;
+TABS['TTF Conversations'] = TABS.Conversations;
+const SITES = {
+  techfi: { prefix: '', brand: 'TechFi Labs', domain: 'techfilabs.com' },
+  ttf: { prefix: 'TTF ', brand: 'The Technology Fiction', domain: 'thetechnologyfiction.com' },
+};
+function site(b) { return SITES[b.site] || SITES.techfi; }
+
 const SLOT_HOURS = [11, 12, 15, 16, 17]; // IST start hours offered to visitors
 const SLOT_MIN = 20;
 
@@ -48,8 +61,8 @@ function doPost(e) {
 }
 
 function saveLead(b) {
-  tab('Leads').appendRow([now(), b.source, b.sessionId, b.name, b.email, b.phone, b.company, b.need, b.details, b.timeline, b.page, 'New'].map(cell));
-  notify('New lead: ' + (b.name || b.email || b.phone || 'visitor'),
+  tab(site(b).prefix + 'Leads').appendRow([now(), b.source, b.sessionId, b.name, b.email, b.phone, b.company, b.need, b.details, b.timeline, b.page, 'New'].map(cell));
+  notify((site(b).prefix ? '[TTF] ' : '') + 'New lead: ' + (b.name || b.email || b.phone || 'visitor'),
     ['Need: ' + (b.need || ''), 'Details: ' + (b.details || ''), 'Email: ' + (b.email || ''), 'Phone: ' + (b.phone || ''), 'Company: ' + (b.company || '')].join('\n'));
   return { ok: true };
 }
@@ -62,16 +75,16 @@ function saveCall(b) {
   if (cal.getEvents(start, end).length) return { ok: false, error: 'slot_taken' };
   let invited = false;
   // Always block the time on your calendar; invite the visitor only when they gave an email.
-  const opts = { description: ['Booked by Fi on techfilabs.com', 'Topic: ' + (b.topic || ''), 'Phone: ' + (b.phone || ''), 'Session: ' + b.sessionId].join('\n') };
+  const opts = { description: ['Booked by Fi on ' + site(b).domain, 'Topic: ' + (b.topic || ''), 'Phone: ' + (b.phone || ''), 'Session: ' + b.sessionId].join('\n') };
   if (b.email) { opts.guests = String(b.email); opts.sendInvites = true; invited = true; }
-  cal.createEvent('TechFi Labs intro call: ' + (b.name || 'visitor'), start, end, opts);
-  tab('Calls').appendRow([now(), b.sessionId, fmt(start), b.name, b.email, b.phone, b.topic, invited ? 'Sent' : 'No email', 'Requested'].map(cell));
-  notify('Call requested: ' + fmt(start), (b.name || '') + ' ' + (b.email || '') + ' ' + (b.phone || '') + '\nTopic: ' + (b.topic || ''));
+  cal.createEvent(site(b).brand + ' intro call: ' + (b.name || 'visitor'), start, end, opts);
+  tab(site(b).prefix + 'Calls').appendRow([now(), b.sessionId, fmt(start), b.name, b.email, b.phone, b.topic, invited ? 'Sent' : 'No email', 'Requested'].map(cell));
+  notify((site(b).prefix ? '[TTF] ' : '') + 'Call requested: ' + fmt(start), (b.name || '') + ' ' + (b.email || '') + ' ' + (b.phone || '') + '\nTopic: ' + (b.topic || ''));
   return { ok: true, invited: invited };
 }
 
 function saveConversation(b) {
-  const sh = tab('Conversations');
+  const sh = tab(site(b).prefix + 'Conversations');
   const queries = (b.queries || []).map(String);
   const row = [null, b.sessionId, now(), queries.length, queries.join('\n'), String(b.transcript || '').slice(0, 45000), b.page];
   const hit = sh.getRange('B:B').createTextFinder(String(b.sessionId)).matchEntireCell(true).findNext();
