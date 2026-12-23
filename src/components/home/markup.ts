@@ -66,13 +66,6 @@ export const HOME = String.raw`
 
 <section class="band t-paper curtain" id="what">
   <div class="wrap">
-    <ul class="proofs rv" aria-label="Why you can trust us">
-      <li><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=cdf49ccb-937d-4679-82df-45b0cc803fae" target="_blank" rel="noopener"><b>Salesforce Consultant</b><span>Listed on AppExchange</span></a></li>
-      <li><b>2 Salesforce-certified</b><span>people, as shown on AppExchange</span></li>
-      <li><a href="/#built"><b>6 products</b><span>built by our own team</span></a></li>
-      <li><a href="https://chromewebstore.google.com/detail/nllmdajkbbgnkpokfcjoabhakebfoljk" target="_blank" rel="noopener"><b>FieldLens</b><span>live on the Chrome Web Store</span></a></li>
-      <li><b>Udyam-registered</b><span>MSME, Rajasthan, India</span></li>
-    </ul>
     <div class="whead"><h2 class="rh">What we do</h2><p class="lead rv">Salesforce, software and AI automation. Hire us for a project, or add our engineers to your team.</p></div>
     <div class="pillars">
       <a class="pil" href="/#clouds" style="--pc:#A6E25A;--pt:#14210B"><span class="pi"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/></svg></span><div><h3>Salesforce consulting</h3><p>Set up, fix, connect and support Salesforce: Sales, Service, Experience and Health Cloud, Agentforce and integrations.</p></div><div class="ptags"><span>Implementation</span><span>Integrations</span><span>Support</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
@@ -249,6 +242,7 @@ export const HOME = String.raw`
     <div>
       <blockquote class="rv">“We started TechFi Labs to give growing teams senior Salesforce and AI engineering, without the layers of a big consultancy.”</blockquote>
       <p class="by rv">Veer Singh, Founder, TechFi Labs. Jaipur, India.</p>
+      <p class="links rv"><a href="https://www.linkedin.com/in/veer-singh-459318398/" target="_blank" rel="noopener">Veer on LinkedIn</a><a href="https://www.linkedin.com/company/144650955/" target="_blank" rel="noopener">TechFi Labs on LinkedIn</a><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=cdf49ccb-937d-4679-82df-45b0cc803fae" target="_blank" rel="noopener">Our AppExchange listing</a></p>
     </div>
   </div>
 </section>
