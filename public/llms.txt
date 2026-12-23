@@ -1,6 +1,6 @@
 # TechFi Labs
 
-> TechFi Labs builds custom AI agents in Python and n8n (usually live in 2 to 4 weeks with one engineer), delivers Salesforce for healthcare, life sciences and lending teams, and builds web and mobile apps, including its own products.
+> TechFi Labs is a Salesforce consulting and software engineering company from Jaipur, India, listed as a Salesforce Consultant on AppExchange. It delivers Salesforce consulting, websites, web and mobile apps, AI agents and automation, and engineers on contract (staff augmentation), as projects or as part of the client's team.
 
 Canonical website: https://www.techfilabs.com
 Contact: https://www.techfilabs.com/contact
@@ -10,8 +10,11 @@ Contact: https://www.techfilabs.com/contact
 - Name: TechFi Labs
 - Location: Jaipur, Rajasthan, India
 - Founder: Veer Singh
-- Parent: a unit of The Technology Fiction (https://thetechnologyfiction.com/)
-- Services: AI automation, workflow automation, Salesforce delivery, data migration, mobile applications, and web applications
+- Parent: a unit of The Technology Fiction (https://thetechnologyfiction.com/), a Udyam-registered MSME
+- Salesforce AppExchange listing: https://appexchange.salesforce.com/appxListingDetail?listingId=cdf49ccb-937d-4679-82df-45b0cc803fae (Salesforce Consultant, 2 certified people)
+- LinkedIn: https://www.linkedin.com/company/144650955/
+- Ways to work with us: project, engineers on contract, ongoing support, delivery partner for agencies
+- Services: Salesforce consulting, websites and web applications, mobile apps (iOS and Android), AI agents and automation, staff augmentation
 - Email: contact.team@techfilabs.com
 - Phone: +91 79761 11087
 
@@ -37,9 +40,9 @@ Contact: https://www.techfilabs.com/contact
 - [OpsFlow Control Center](https://www.techfilabs.com/products/opsflow-control-center): Planned web console for distributed operations, service SLAs, and incident visibility.
 - [SalesPilot AI](https://www.techfilabs.com/products/salespilot-ai): AI sales workflow product currently in development.
 
-## Representative delivery experience
+## Enterprise experience
 
-These pages describe representative delivery experience. Client names and confidential details are omitted.
+These pages describe work our team delivered in earlier enterprise roles. Client names and confidential details are omitted.
 
 - [Case Studies](https://www.techfilabs.com/case-studies): Representative Salesforce delivery experience across regulated and field-operation environments.
 - [Clinical Trial Contact Center Solution](https://www.techfilabs.com/case-studies/ctccs-clinical-trial-contact-center-solution)

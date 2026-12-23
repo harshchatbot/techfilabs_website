@@ -137,6 +137,7 @@ export default function RootLayout({
         sameAs: [
           ORGANIZATION_CONFIG.social.facebook,
           ORGANIZATION_CONFIG.social.linkedin,
+          ORGANIZATION_CONFIG.social.appexchange,
         ].filter(Boolean),
       },
       {

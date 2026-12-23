@@ -10,18 +10,19 @@ import { ORGANIZATION_CONFIG } from "@/config/organization";
 import { createPageMetadata } from "@/utils/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Custom AI Agents, Salesforce Consulting and Apps",
+  title: "Salesforce Consulting, Software Development and AI Automation",
   description:
-    "TechFi Labs builds custom AI agents in Python and n8n, live in 2 to 4 weeks, and delivers Salesforce for healthcare, life sciences and lending teams. Based in Jaipur, working worldwide.",
+    "TechFi Labs is a Salesforce consulting and software engineering company from Jaipur, India, listed on AppExchange. Salesforce, websites, web and mobile apps, AI automation, and engineers on contract.",
   path: "/",
   keywords: [
-    "custom AI agents",
-    "RAG knowledge assistant",
+    "Salesforce consulting company India",
+    "Salesforce development services",
+    "software development company Jaipur",
+    "web and mobile app development",
+    "AI automation services",
     "WhatsApp AI agent",
-    "n8n automation agency",
-    "Salesforce consulting India",
-    "Agentforce partner",
-    "Financial Services Cloud loan journey",
+    "IT staff augmentation India",
+    "dedicated Salesforce developers",
     ORGANIZATION_CONFIG.name,
   ],
 });

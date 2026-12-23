@@ -2,9 +2,9 @@ export const ORGANIZATION_CONFIG = {
   name: "TechFi Labs",
   alternateName: "The Technology Fiction",
   initials: "TF",
-  tagline: "AI-First Automation Studio & Salesforce Delivery",
+  tagline: "Salesforce Consulting, Software Development & AI Automation",
   description:
-    "TechFi Labs is an AI automation, Salesforce, and custom engineering company based in Jaipur, Rajasthan, India, supporting business and consulting teams globally.",
+    "TechFi Labs is a Salesforce consulting and software engineering company from Jaipur, Rajasthan, India. We build Salesforce solutions, websites, web and mobile apps, and AI automation, as projects or as engineers who join your team.",
   url: "https://www.techfilabs.com",
   domain: "www.techfilabs.com",
   logo: "/techfilabs_logo_2026.png",
@@ -35,7 +35,8 @@ export const ORGANIZATION_CONFIG = {
   },
   social: {
     facebook: "https://www.facebook.com/techfilabsindia/",
-    linkedin: "https://www.linkedin.com/company/the-technology-fiction/",
+    linkedin: "https://www.linkedin.com/company/144650955/",
+    appexchange: "https://appexchange.salesforce.com/appxListingDetail?listingId=cdf49ccb-937d-4679-82df-45b0cc803fae",
     instagram: "https://www.instagram.com/techfilabsindia?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==",
   },
   areasServed: [
