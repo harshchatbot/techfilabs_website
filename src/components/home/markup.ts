@@ -69,9 +69,9 @@ export const HOME = String.raw`
     <div class="whead"><h2 class="rh">What we do</h2><p class="lead rv">Four ways we help, from a two-week AI agent to a long-term Salesforce team.</p></div>
     <div class="pillars">
       <a class="pil" href="/#agents" style="--pc:#A6E25A;--pt:#14210B"><span class="pi"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01"/></svg></span><div><h3>Custom AI agents</h3><p>Chat, voice and WhatsApp agents in Python and n8n that answer, read, book and update your systems. Live in 2 to 4 weeks.</p></div><div class="ptags"><span>RAG</span><span>n8n</span><span>Voice</span><span>WhatsApp</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      <a class="pil" href="/#clouds" style="--pc:#4CC3B5;--pt:#06231F"><span class="pi"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/></svg></span><div><h3>Salesforce consulting</h3><p>Implementation, Agentforce, data migration and support on Service, Health, Life Sciences and Financial Services Cloud.</p></div><div class="ptags"><span>Agentforce</span><span>Service Cloud</span><span>Migration</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      <a class="pil" href="/#built" style="--pc:#F3B848;--pt:#2A1D05"><span class="pi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><div><h3>Web and mobile apps</h3><p>From idea to launch, on web, Android and iOS. We ship our own products too, so we know what it takes.</p></div><div class="ptags"><span>Web</span><span>Android</span><span>iOS</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      <a class="pil" href="/#contact" style="--pc:#F28FA5;--pt:#3A0F1A"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M15 15c2.6 0 4.4 1.3 5 4"/></svg></span><div><h3>Salesforce and AI engineers</h3><p>Vetted engineers who join your team for a sprint or a year, with a lead who answers for delivery.</p></div><div class="ptags"><span>Staff augmentation</span><span>Dedicated team</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="pil" href="/#clouds" style="--pc:#5DAA2E;--pt:#FFFFFF"><span class="pi"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/></svg></span><div><h3>Salesforce consulting</h3><p>Implementation, Agentforce, data migration and support on Service, Health, Life Sciences and Financial Services Cloud.</p></div><div class="ptags"><span>Agentforce</span><span>Service Cloud</span><span>Migration</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="pil" href="/#built" style="--pc:#2E7A1C;--pt:#FFFFFF"><span class="pi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><div><h3>Web and mobile apps</h3><p>From idea to launch, on web, Android and iOS. We ship our own products too, so we know what it takes.</p></div><div class="ptags"><span>Web</span><span>Android</span><span>iOS</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="pil" href="/#contact" style="--pc:#1A2620;--pt:#FFFFFF"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M15 15c2.6 0 4.4 1.3 5 4"/></svg></span><div><h3>Salesforce and AI engineers</h3><p>Vetted engineers who join your team for a sprint or a year, with a lead who answers for delivery.</p></div><div class="ptags"><span>Staff augmentation</span><span>Dedicated team</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -79,7 +79,7 @@ export const HOME = String.raw`
 <div class="mq" aria-hidden="true"><div id="mq"><!--@mq--></div></div>
 
 
-<section class="band ai" id="agents">
+<section class="band ai t-mist" id="agents">
   <div class="wrap">
     <div class="aihead">
       <div><h2 class="rh">Custom AI agents, live in weeks</h2>
@@ -109,7 +109,7 @@ export const HOME = String.raw`
 </section>
 
 
-<section class="band t-teal clipr" id="usecases">
+<section class="band t-paper clipr" id="usecases">
   <div class="wrap">
     <h2 class="rh">Real problems. Outcomes you can measure.</h2>
     <p class="lead rv">Every agent we build starts with one business problem and one number you want to move. Pick a use case to see how it works.</p>
@@ -131,7 +131,7 @@ export const HOME = String.raw`
   </div>
 </section>
 
-<section class="band journey" id="how">
+<section class="band journey t-paper" id="how">
   <div class="wrap">
     <div class="jhead"><h2 class="rh">From first call to an org your team loves</h2><p class="lead rv" style="max-width:40ch">Five steps, every engagement. You always know what happens next and who owns it.</p></div>
     <div class="jbar"><i id="jbar"></i></div>
@@ -148,14 +148,14 @@ export const HOME = String.raw`
 </section>
 
 <div class="bigmq t-paper" aria-hidden="true"><div id="bigmq"><span>AI agents</span><i></i><span class="o">Salesforce</span><i></i><span>Web and mobile apps</span><i></i><span class="o">Automation</span><i></i><span>AI agents</span><i></i><span class="o">Salesforce</span><i></i></div></div>
-<section class="band t-paper" id="built" style="padding-top:clamp(40px,6vw,80px)">
+<section class="band t-mist" id="built" style="padding-top:clamp(40px,6vw,80px)">
   <div class="wrap">
     <div class="whead"><h2 class="rh">Products we've built and shipped</h2><p class="lead rv">We don't just consult. These are our own products, live with real users. The same team builds yours.</p></div>
     <div class="stackc" id="stackc"><!--@stackc--></div>
   </div>
 </section>
 
-<section class="band ai" id="products">
+<section class="band ai t-paper" id="products">
   <div class="wrap fl">
     <div>
       <h2 class="rh">Start with a free Salesforce org health check</h2>
@@ -188,7 +188,7 @@ export const HOME = String.raw`
   </div>
 </section>
 
-<section class="band" id="work" style="padding-top:0">
+<section class="band t-paper" id="work" style="padding-top:0">
   <div class="wrap">
     <h2 class="rh">Work we've delivered</h2>
     <p class="lead rv">Client names stay private. The scope is real.</p>
@@ -223,7 +223,7 @@ export const HOME = String.raw`
   </div>
 </section>
 
-<section class="band" id="about">
+<section class="band t-mist" id="about">
   <div class="wrap fd">
     <div class="ph rv"><img src="/founder-veer-singh.webp" width="360" height="360" loading="lazy" decoding="async" alt="Veer Singh, founder of TechFi Labs" width="220" height="220"></div>
     <div>
@@ -233,7 +233,7 @@ export const HOME = String.raw`
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band t-mist" style="padding-top:0">
   <div class="wrap two">
     <div><h2 class="rh">Questions teams ask before we start</h2><p class="lead rv">Something else on your mind? Ask Fi at the top, or book a call.</p></div>
     <div id="faq" class="rv"><!--@faq--></div>

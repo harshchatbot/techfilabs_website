@@ -5,9 +5,9 @@ html:has(.tf){scroll-padding-top:80px}
 --night:#1A2620;--night2:#22312A;--night3:#2B3C34;--lime:#A6E25A;--leaf:#5DAA2E;--deep:#2E7A1C;--mint:#EEF7E6;
 --teal:#4CC3B5;--saffron:#F3B848;--rose:#F28FA5;--paper:#F6F3EC;
 --ink:#F1F5EF;--soft:#A9BBB1;--line:rgba(214,235,200,.14);--glass:rgba(255,255,255,.05);--acc:#A6E25A;--bg:#1A2620}
-.tf .t-paper,.tf .light,.tf .t-mist,.tf .t-saffron{color-scheme:light;--ink:#17221D;--soft:#55625B;--line:rgba(23,34,29,.13);--glass:rgba(23,34,29,.05);--night2:#FFFFFF;--night3:#EFEBE2;--acc:#3B7A1A;color:var(--ink)}
-.tf .t-paper,.tf .light{--bg:#F6F3EC;background:var(--paper)}
-.tf .t-mist{--bg:#E6EFE8;background:#E6EFE8}
+.tf .t-paper,.tf .light,.tf .t-mist,.tf .t-saffron{color-scheme:light;--ink:#171717;--soft:#525252;--line:rgba(23,23,23,.11);--glass:rgba(23,23,23,.04);--night2:#FFFFFF;--night3:#F5F5F7;--acc:#2E7A1C;color:var(--ink)}
+.tf .t-paper,.tf .light{--bg:#FFFFFF;background:#FFFFFF}
+.tf .t-mist{--bg:#F5F5F7;--night2:#FFFFFF;--night3:#ECECEF;background:#F5F5F7}
 .tf .t-saffron{--bg:#F3B848;--soft:#5A4413;--line:rgba(42,29,5,.16);--night2:#FFF8E8;--acc:#8A3B12;background:#F3B848}
 .tf .t-teal{--bg:#0F3534;--night2:#154341;--night3:#1B4F4C;--ink:#EEF6F4;--soft:#A3C4C0;--line:rgba(160,230,220,.16);background:#0F3534;color:var(--ink)}
 .tf *{box-sizing:border-box;min-width:0}
@@ -420,7 +420,7 @@ html:has(.tf){scroll-padding-top:80px}
 .tf .toast:nth-child(odd){transform:translateX(-60px) scale(.85) rotate(-4deg)}
 .tf .toast.on{opacity:1;transform:none;transition:opacity .5s,transform .8s cubic-bezier(.2,1.2,.3,1)}
 .tf .toast.out{opacity:0;transform:translateY(-40px) scale(.9);transition:opacity .5s,transform .6s}
-.tf .sprog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#A6E25A,#4CC3B5,#F3B848,#F28FA5)}
+.tf .sprog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#A6E25A,#5DAA2E)}
 @media(max-width:760px){.tf .toasts{inset:0 -6px auto;height:260px}
 .tf .toast{max-width:190px;font-size:12px}
 .tf .toast:nth-child(even){top:120px}}
@@ -455,7 +455,7 @@ html:has(.tf){scroll-padding-top:80px}
 .tf .bigmq div{display:flex;align-items:center;gap:40px;width:max-content;will-change:transform}
 .tf .bigmq span{font:800 clamp(56px,9vw,140px)/1 var(--font-jakarta);letter-spacing:-.05em;white-space:nowrap;color:var(--ink)}
 .tf .bigmq span.o{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.tf .bigmq i{flex:none;width:clamp(28px,3.5vw,54px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#A6E25A 0 25%,#4CC3B5 0 50%,#F3B848 0 75%,#F28FA5 0)}
+.tf .bigmq i{flex:none;width:clamp(28px,3.5vw,54px);aspect-ratio:1;border-radius:50%;background:conic-gradient(#A6E25A 0 50%,#5DAA2E 0)}
 .tf .stackc{display:grid;gap:30px;margin-top:56px}
 .tf .pc{position:sticky;top:calc(100px + var(--i) * 14px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(500px,70vh);padding:clamp(26px,4vw,56px);border-radius:36px;background:var(--c);color:var(--t);overflow:hidden;transform-origin:50% 0;box-shadow:0 -14px 50px -24px rgba(0,0,0,.4)}
 .tf .pc .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;border-radius:inherit}
@@ -486,3 +486,8 @@ html:has(.tf){scroll-padding-top:80px}
 .tf .av2{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ac);box-shadow:0 0 0 3px var(--night2),0 0 0 5px var(--ac);overflow:hidden}
 .tf .av2 svg{width:30px;height:30px;fill:none;stroke:#132019;stroke-width:1.8;stroke-linecap:round}
 .tf .av2 img{width:100%;height:100%;object-fit:cover}
+/* Calm palette: light sections below the hero (white / soft grey), green as the only accent. */
+.tf .ai.t-mist,.tf .journey.t-mist{background:#F5F5F7}
+.tf .ai.t-paper,.tf .journey.t-paper{background:#FFFFFF}
+.tf .t-paper .step .n,.tf .t-mist .step .n{-webkit-text-stroke:1.5px rgba(46,122,28,.5)}
+.tf .t-mist.clipr,.tf .t-paper.clipr{clip-path:none!important}
