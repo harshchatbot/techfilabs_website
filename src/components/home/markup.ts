@@ -7,15 +7,15 @@ export const HEADER = String.raw`<header id="hdr">
     <a class="logo" href="/" aria-label="TechFi Labs home">
       <svg width="40" height="30" viewBox="0 0 64 46" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9EE72"/><stop offset=".55" stop-color="#6CB536"/><stop offset="1" stop-color="#2E7A1C"/></linearGradient></defs><path d="M14 44C6.3 44 1 38.6 1 31.5 1 25 5.6 19.9 11.7 19.1 13.6 9.8 21.4 3 31 3c8.4 0 15.5 5.1 18.2 12.6C57.3 16.3 63 22.6 63 30.4 63 38.2 57 44 49.4 44z" fill="url(#lg)"/><path d="M19 18h15v5h-5v15h-5V23h-5zM35 18h12v5h-7v3h6v5h-6v7h-5z" fill="#fff"/></svg>TechFi Labs</a>
     <ul>
-      <li><a href="/#what">What we do</a></li>
-      <li><a href="/#agents">AI agents</a></li>
+      <li><a href="/#what">Services</a></li>
       <li><a href="/#clouds">Salesforce</a></li>
+      <li><a href="/#agents">AI agents</a></li>
+      <li><a href="/#ways">How we work</a></li>
       <li><a href="/#built">Products</a></li>
-      <li><a href="/#trust">Why us</a></li>
       <li><a href="/#insights">Insights</a></li>
       <li><a href="/#about">About</a></li>
     </ul>
-    <a class="btn pri" href="/#contact">Book a free call</a>
+    <a class="btn pri" href="/#contact">Discuss your project</a>
     <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
 </header>`;
@@ -66,13 +66,26 @@ export const HOME = String.raw`
 
 <section class="band t-paper curtain" id="what">
   <div class="wrap">
-    <div class="whead"><h2 class="rh">What we do</h2><p class="lead rv">Four ways we help, from a two-week AI agent to a long-term Salesforce team.</p></div>
+    <div class="whead"><h2 class="rh">What we do</h2><p class="lead rv">Salesforce, software and AI automation. Hire us for a project, or add our engineers to your team.</p></div>
     <div class="pillars">
-      <a class="pil" href="/#agents" style="--pc:#A6E25A;--pt:#14210B"><span class="pi"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01"/></svg></span><div><h3>Custom AI agents</h3><p>Chat, voice and WhatsApp agents in Python and n8n that answer, read, book and update your systems. Live in 2 to 4 weeks.</p></div><div class="ptags"><span>RAG</span><span>n8n</span><span>Voice</span><span>WhatsApp</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      <a class="pil" href="/#clouds" style="--pc:#4CC3B5;--pt:#06231F"><span class="pi"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/></svg></span><div><h3>Salesforce consulting</h3><p>Implementation, Agentforce, data migration and support on Service, Health, Life Sciences and Financial Services Cloud.</p></div><div class="ptags"><span>Agentforce</span><span>Service Cloud</span><span>Migration</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      <a class="pil" href="/#built" style="--pc:#F3B848;--pt:#2A1D05"><span class="pi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><div><h3>Web and mobile apps</h3><p>From idea to launch, on web, Android and iOS. We ship our own products too, so we know what it takes.</p></div><div class="ptags"><span>Web</span><span>Android</span><span>iOS</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
-      <a class="pil" href="/#contact" style="--pc:#F28FA5;--pt:#3A0F1A"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M15 15c2.6 0 4.4 1.3 5 4"/></svg></span><div><h3>Salesforce and AI engineers</h3><p>Vetted engineers who join your team for a sprint or a year, with a lead who answers for delivery.</p></div><div class="ptags"><span>Staff augmentation</span><span>Dedicated team</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="pil" href="/#clouds" style="--pc:#A6E25A;--pt:#14210B"><span class="pi"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 9a4.5 4.5 0 0 1 0 9z"/></svg></span><div><h3>Salesforce consulting</h3><p>Set up, fix, connect and support Salesforce: Sales, Service, Experience and Health Cloud, Agentforce and integrations.</p></div><div class="ptags"><span>Implementation</span><span>Integrations</span><span>Support</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="pil" href="/#built" style="--pc:#4CC3B5;--pt:#06231F"><span class="pi"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><div><h3>Websites, apps and software</h3><p>Business websites, web apps, iOS and Android apps, dashboards and SaaS products, from idea to launch and support.</p></div><div class="ptags"><span>Web</span><span>Android</span><span>iOS</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="pil" href="/#agents" style="--pc:#F3B848;--pt:#2A1D05"><span class="pi"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01"/></svg></span><div><h3>AI and automation</h3><p>AI assistants on your website and WhatsApp that answer customers, follow up leads and handle documents. Live in 2 to 4 weeks.</p></div><div class="ptags"><span>WhatsApp</span><span>Lead follow-up</span><span>Documents</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a class="pil" href="/#ways" style="--pc:#F28FA5;--pt:#3A0F1A"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M15 15c2.6 0 4.4 1.3 5 4"/></svg></span><div><h3>Engineers on contract</h3><p>Salesforce and full-stack developers who join your team for a sprint or longer, with one lead who answers for delivery.</p></div><div class="ptags"><span>Staff augmentation</span><span>Dedicated developers</span></div><span class="arr"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
     </div>
+  </div>
+</section>
+
+<section class="band t-mist" id="ways">
+  <div class="wrap">
+    <div class="whead"><h2 class="rh">How you can work with us</h2><p class="lead rv">Pick what fits. Every engagement starts with a free call and a written scope.</p></div>
+    <div class="ways">
+      <div class="way rv"><h3>A project</h3><p>A new website, app, integration or automation, built to a fixed scope and quote.</p></div>
+      <div class="way rv"><h3>Engineers on contract</h3><p>Developers who join your team and work in your tools, for a sprint or longer.</p></div>
+      <div class="way rv"><h3>Ongoing support</h3><p>A monthly plan for fixes, small changes and monitoring, with one named lead.</p></div>
+      <div class="way rv"><h3>Delivery partner for agencies</h3><p>For IT companies, software agencies and Salesforce partners who need extra hands, under your brand.</p></div>
+    </div>
+    <p class="ways-cta rv"><a class="btn pri" href="/#contact">Discuss your project</a></p>
   </div>
 </section>
 
@@ -150,7 +163,7 @@ export const HOME = String.raw`
 <div class="bigmq t-paper" aria-hidden="true"><div id="bigmq"><span>AI agents</span><i></i><span class="o">Salesforce</span><i></i><span>Web and mobile apps</span><i></i><span class="o">Automation</span><i></i><span>AI agents</span><i></i><span class="o">Salesforce</span><i></i></div></div>
 <section class="band t-paper" id="built" style="padding-top:clamp(40px,6vw,80px)">
   <div class="wrap">
-    <div class="whead"><h2 class="rh">Products we've built and shipped</h2><p class="lead rv">We don't just consult. These are our own products, live with real users. The same team builds yours.</p></div>
+    <div class="whead"><h2 class="rh">Products we've built</h2><p class="lead rv">These are our own products, not client work. We build and run them ourselves, so we know what it takes to ship yours.</p></div>
     <div class="stackc" id="stackc"><!--@stackc--></div>
   </div>
 </section>
@@ -190,8 +203,8 @@ export const HOME = String.raw`
 
 <section class="band" id="work" style="padding-top:0">
   <div class="wrap">
-    <h2 class="rh">Work we've delivered</h2>
-    <p class="lead rv">Client names stay private. The scope is real.</p>
+    <h2 class="rh">Enterprise experience</h2>
+    <p class="lead rv">Work our team has delivered in enterprise roles. Client names stay private. The scope is real.</p>
     <div class="rows" id="rows"><!--@rows--></div>
   </div>
 </section>
@@ -209,7 +222,7 @@ export const HOME = String.raw`
     </ul>
     <div class="proof rv">
       <div><h3>Industries we work in</h3><p class="inds"><span>Healthcare</span><span>Clinical trials</span><span>Banking and lending</span><span>Field service</span><span>Retail and services</span></p></div>
-      <div><h3>Proof you can check today</h3><p class="live"><a href="https://chromewebstore.google.com/detail/nllmdajkbbgnkpokfcjoabhakebfoljk" target="_blank" rel="noopener">FieldLens for Salesforce</a> is our own tool, live on the Chrome Web Store. And Fi, the agent on this page, is built the same way we build yours.</p></div>
+      <div><h3>Proof you can check today</h3><p class="live"><a href="https://chromewebstore.google.com/detail/nllmdajkbbgnkpokfcjoabhakebfoljk" target="_blank" rel="noopener">FieldLens for Salesforce</a> is our own tool, live on the Chrome Web Store. TechFi Labs is a <a href="https://appexchange.salesforce.com/appxListingDetail?listingId=cdf49ccb-937d-4679-82df-45b0cc803fae" target="_blank" rel="noopener">listed Salesforce Consultant on AppExchange</a>. And Fi, the agent on this page, is built the same way we build yours.</p></div>
     </div>
     
   </div>
@@ -229,6 +242,7 @@ export const HOME = String.raw`
     <div>
       <blockquote class="rv">“We started TechFi Labs to give growing teams senior Salesforce and AI engineering, without the layers of a big consultancy.”</blockquote>
       <p class="by rv">Veer Singh, Founder, TechFi Labs. Jaipur, India.</p>
+      <p class="links rv"><a href="https://www.linkedin.com/in/veer-singh-459318398/" target="_blank" rel="noopener">Veer on LinkedIn</a><a href="https://www.linkedin.com/company/144650955/" target="_blank" rel="noopener">TechFi Labs on LinkedIn</a><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=cdf49ccb-937d-4679-82df-45b0cc803fae" target="_blank" rel="noopener">Our AppExchange listing</a></p>
     </div>
   </div>
 </section>
@@ -244,15 +258,15 @@ export const HOME = String.raw`
 export const CONTACT = String.raw`<section class="band end" id="contact">
   <div class="wrap two">
     <div>
-      <h2 class="rh">Tell us where your org is today</h2>
-      <p class="lead rv">A 20-minute call with a Salesforce lead. You leave with a clear next step, whether or not we work together.</p>
+      <h2 class="rh">Discuss your project</h2>
+      <p class="lead rv">Tell us what you want to build or fix. A 20-minute call, and you leave with a clear next step, whether or not we work together.</p>
       <div class="contact-lines rv"><span>contact.team@techfilabs.com</span><span>+91 79761 11087</span><span>Jaipur, Rajasthan, working with teams worldwide</span></div>
     </div>
     <form id="form" novalidate class="rv">
       <div class="frow"><label>Full name<input name="n" required autocomplete="name" maxlength="80"></label><label>Company<input name="c" autocomplete="organization" maxlength="120"></label></div>
       <div class="frow"><label>Work email<input name="e" type="email" autocomplete="email" maxlength="120"></label><label>Phone or WhatsApp<input name="p" type="tel" autocomplete="tel" maxlength="20" placeholder="Optional"></label></div>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label>What do you need?<select name="s"><option>Custom AI agent</option><option>Web or mobile app</option><option>Salesforce implementation</option><option>Agentforce and AI agents</option><option>Data migration</option><option>Ongoing support</option><option>Free org health check</option></select></label>
+      <label>What do you need?<select name="s"><option>Salesforce project or support</option><option>Website or web app</option><option>Mobile app (iOS or Android)</option><option>AI agent or automation</option><option>Engineers on contract</option><option>Delivery partner for my agency</option><option>Free Salesforce org health check</option><option>Something else</option></select></label>
       <label>Anything we should know?<textarea name="m" maxlength="2000"></textarea></label>
       <p class="fine2">Email or phone, whichever you prefer. We only use it to reply to you.</p>
       <button class="btn pri" type="submit">Book my call</button>
@@ -261,7 +275,7 @@ export const CONTACT = String.raw`<section class="band end" id="contact">
   </div>
 </section>`;
 
-export const FOOTER = String.raw`<footer><div class="wrap"><span>© 2026 TechFi Labs, a unit of <a href="https://thetechnologyfiction.com/" style="color:var(--lime);text-decoration:underline">The Technology Fiction</a></span><nav><a href="/#clouds">Salesforce clouds</a><a href="/#how">How we work</a><a href="/blog">Insights</a><a href="/#about">About</a><a href="/privacy-policy">Privacy policy</a></nav></div></footer>`;
+export const FOOTER = String.raw`<footer><div class="wrap"><span>© 2026 TechFi Labs, a unit of <a href="https://thetechnologyfiction.com/" style="color:var(--lime);text-decoration:underline">The Technology Fiction</a>, a Udyam-registered MSME</span><nav><a href="/#what">Services</a><a href="/#ways">How we work</a><a href="/blog">Insights</a><a href="/#about">About</a><a href="/privacy-policy">Privacy policy</a><a href="https://www.linkedin.com/company/144650955/" target="_blank" rel="noopener" aria-label="TechFi Labs on LinkedIn" class="soc"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a><a href="https://appexchange.salesforce.com/appxListingDetail?listingId=cdf49ccb-937d-4679-82df-45b0cc803fae" target="_blank" rel="noopener">AppExchange</a></nav></div></footer>`;
 
 export const WIDGETS = String.raw`<div class="teaser" id="teaser" role="dialog" aria-label="Message from Fi"><button class="x" type="button" aria-label="Dismiss" id="tx">×</button><span>Hi, I'm Fi, TechFi's AI agent. Planning an AI agent or a Salesforce project? Ask me anything.</span><div class="tq"><button type="button" data-q="I want to build an AI agent">Build an AI agent</button><button type="button" data-q="I'd like to book a call">Book a call</button></div></div>
 <div class="dock" id="dock" role="dialog" aria-label="Chat with Fi"><div class="dhead"><div class="av"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="2" height="1" fill="#A6E25A"/><rect x="5" y="1" width="4" height="1" fill="#A6E25A"/><rect x="4" y="2" width="6" height="1" fill="#A6E25A"/><rect x="7" y="3" width="1" height="1" fill="#5DAA2E"/><rect x="3" y="4" width="10" height="1" fill="#2E7A1C"/><rect x="2" y="5" width="1" height="1" fill="#2E7A1C"/><rect x="3" y="5" width="10" height="1" fill="#FFFFFF"/><rect x="13" y="5" width="1" height="1" fill="#2E7A1C"/><rect x="1" y="6" width="1" height="1" fill="#2E7A1C"/><rect x="2" y="6" width="2" height="1" fill="#FFFFFF"/><rect x="4" y="6" width="8" height="1" fill="#061A12"/><rect x="12" y="6" width="2" height="1" fill="#FFFFFF"/><rect x="14" y="6" width="1" height="1" fill="#2E7A1C"/><rect x="1" y="7" width="1" height="1" fill="#2E7A1C"/><rect x="2" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="7" width="10" height="1" fill="#061A12"/><rect x="13" y="7" width="1" height="1" fill="#FFFFFF"/><rect x="14" y="7" width="1" height="1" fill="#2E7A1C"/><rect x="0" y="8" width="1" height="1" fill="#A6E25A"/><rect x="1" y="8" width="1" height="1" fill="#2E7A1C"/><rect x="2" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="8" width="10" height="1" fill="#061A12"/><rect x="13" y="8" width="1" height="1" fill="#FFFFFF"/><rect x="14" y="8" width="1" height="1" fill="#2E7A1C"/><rect x="15" y="8" width="1" height="1" fill="#A6E25A"/><rect x="0" y="9" width="1" height="1" fill="#A6E25A"/><rect x="1" y="9" width="1" height="1" fill="#2E7A1C"/><rect x="2" y="9" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="9" width="10" height="1" fill="#061A12"/><rect x="13" y="9" width="1" height="1" fill="#FFFFFF"/><rect x="14" y="9" width="1" height="1" fill="#2E7A1C"/><rect x="15" y="9" width="1" height="1" fill="#A6E25A"/><rect x="1" y="10" width="1" height="1" fill="#2E7A1C"/><rect x="2" y="10" width="1" height="1" fill="#FFFFFF"/><rect x="3" y="10" width="10" height="1" fill="#061A12"/><rect x="13" y="10" width="1" height="1" fill="#FFFFFF"/><rect x="14" y="10" width="1" height="1" fill="#2E7A1C"/><rect x="1" y="11" width="1" height="1" fill="#2E7A1C"/><rect x="2" y="11" width="2" height="1" fill="#FFFFFF"/><rect x="4" y="11" width="8" height="1" fill="#061A12"/><rect x="12" y="11" width="2" height="1" fill="#FFFFFF"/><rect x="14" y="11" width="1" height="1" fill="#2E7A1C"/><rect x="1" y="12" width="1" height="1" fill="#2E7A1C"/><rect x="2" y="12" width="2" height="1" fill="#CFEBC0"/><rect x="4" y="12" width="8" height="1" fill="#FFFFFF"/><rect x="12" y="12" width="2" height="1" fill="#CFEBC0"/><rect x="14" y="12" width="1" height="1" fill="#2E7A1C"/><rect x="2" y="13" width="1" height="1" fill="#2E7A1C"/><rect x="3" y="13" width="10" height="1" fill="#CFEBC0"/><rect x="13" y="13" width="1" height="1" fill="#2E7A1C"/><rect x="3" y="14" width="10" height="1" fill="#2E7A1C"/><g fill="#A6E25A"><rect x="5" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/></g><g><g class="blink" fill="#A6E25A"><rect x="5" y="7" width="1" height="2"/><rect x="10" y="7" width="1" height="2"/></g></g></svg></div><div><b>Fi</b><small>TechFi Labs AI agent</small></div><button type="button" id="dclose" aria-label="Close chat">×</button></div><div class="dbody"><div class="log" data-log></div><div class="chips" data-chips></div><form class="ask" data-ask><input aria-label="Message Fi" placeholder="Type your message" autocomplete="off" maxlength="600"><button type="submit" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#062010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div><p class="dfoot">Fi is an AI agent and can make mistakes. Chats are saved so a person can follow up.</p></div>
